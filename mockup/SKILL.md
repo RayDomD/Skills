@@ -11,8 +11,12 @@ Serves clickable HTML mockups over localhost. Use it when the user would underst
 
 ## Detail level
 
-- **`wire`** (default): wireframe fidelity. Write a content fragment using frame classes only, with no `<html>`, `<style>` or `<script>`, because the server wraps it. Read [classes.md](classes.md) for the markup.
-- **`hifi`**: use only when the user asks for it (`/mockup hifi`, "high quality", "match the design"). First read the project's design source (`DESIGN.md`, tokens, or the real stylesheet). Write a full `<!doctype html>` document with an inline `<style>` built from those values. Make it one option, not several, because a hifi screen costs several times as much as a wire screen.
+Pick the level before writing the first screen, and say which one in the handoff line.
+
+- **`hifi`** (default when the project has a design source): look for `DESIGN.md`, design tokens, or the real stylesheet, and read it first. Write a full `<!doctype html>` document with an inline `<style>` built from those values, so the screen looks like the actual product. Show 2 options at most, because a hifi screen costs several times as much as a wire screen.
+- **`wire`** (default when there is no design source, or when the user asks: `/mockup wire`, "rough", "just the layout"): wireframe fidelity for structural questions where looks don't matter. Write a content fragment using frame classes only, with no `<html>`, `<style>` or `<script>`, because the server wraps it. Read [classes.md](classes.md) for the markup.
+
+Never invent a visual style for hifi. Without a design source, use wire.
 
 ## Steps
 
@@ -24,7 +28,7 @@ scripts/session.sh --project-dir <project-root>
 
 It prints `{url, screen_dir, state_dir}`. If it prints `{"type":"not-running"}`, run it again with `--start --open` and `run_in_background: true`, then repeat the plain command. Keep the `?key=…` on the URL.
 
-**2. Write one screen.** Create a new file in `screen_dir` with the Write tool, with a semantic name. Never reuse a filename: write `layout.html`, then `layout-v2.html`. For wire screens, show 2–4 options at most.
+**2. Write one screen.** Create a new file in `screen_dir` with the Write tool, with a semantic name. Never reuse a filename: write `layout.html`, then `layout-v2.html`. Show 2–4 options at most for wire, 2 at most for hifi.
 
 **3. Hand off and stop.** Give one line naming what is on screen, plus the full URL, and end the turn. Don't repeat the mockup in chat. On the first handoff of a session, add: "Press P, click any element to pin a note, then Copy and paste it here."
 

@@ -2,7 +2,7 @@
 
 Everything you can use inside a screen file. The server wraps fragments in `scripts/frame-template.html` (header, theme CSS, connection status, `toggleSelect`), so write content only.
 
-A file starting with `<!DOCTYPE` or `<html>` is served as-is instead — only do that when you need full control of the page.
+A file starting with `<!DOCTYPE` or `<html>` is served as-is instead. Hifi screens use this form; see the detail levels in SKILL.md.
 
 ## Minimal screen
 
