@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mockup"
+  short_description: "Serve clickable HTML mockups and pin feedback"
+policy:
+  allow_implicit_invocation: true
